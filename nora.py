@@ -2,290 +2,293 @@ listaTemperatura = []
 listaUmidade = []
 listaOxigenio = []
 listaPressao = []
-listaLuz= []
 listaRadiacao = []
+listaLuz = []
+
 
 def menu():
-    print()
-    print("===============================")
+    print("\n===============================")
     print("     MENU PROJETO NORA")
     print("Cápsula Inteligente Espacial")
     print("===============================")
     print("1 - Sobre a NORA")
     print("2 - Registrar Dados da Cápsula")
     print("3 - Verificar Dados da Cápsula")
-    print("4 - Medida de proteção da NORA")
+    print("4 - Medidas de Proteção")
     print("5 - Relatório Geral")
     print("6 - Simulação de Missão Espacial")
     print("0 - Sair")
-    opcao = int(input("Escolha uma opção: "))
-    return opcao
+
+    try:
+        return int(input("Escolha uma opção: "))
+    except ValueError:
+        return -1
+
 
 def sobre():
+    print("\n===== SOBRE O PROJETO NORA =====\n")
+
+    print("A NORA é uma cápsula inteligente criada para preservar")
+    print("os nutrientes dos alimentos em missões espaciais de")
+    print("longa duração.")
     print()
-    print("                              ===== SOBRE O PROJETO NORA =====")
+    print("O sistema monitora temperatura, umidade, oxigênio,")
+    print("pressão, radiação e incidência de luz.")
     print()
-    print("     A NORA é uma cápsula inteligente criada para preservar os nutrientes dos alimentos")
-    print("     em missões espaciais de longa duração. O sistema monitora temperatura, umidade,")
-    print("     oxigênio, pressão e luz, garantindo condições ideais de armazenamento. Com proteção")
-    print("     contra radiação e controle automatizado do ambiente, a NORA aumenta a segurança")
-    print("     alimentar dos astronautas durante viagens espaciais.")
+    print("Seu objetivo é garantir condições ideais de")
+    print("armazenamento durante toda a missão.")
+
 
 def registrar_leituras():
-    print()
-    try:
-        print("===== REGISTRO DE LEITURA DOS SENSORES =====")
-        print()
-        print("Informe os dados coletados pela cápsula NORA:")
-        temperatura = float(input("Temperatura(°C): "))
-        listaTemperatura.append(temperatura)
-        umidade = int(input("Umidade(%): "))
-        listaUmidade.append(umidade)
-        oxigenio = int(input("Oxigênio(%): "))
-        listaOxigenio.append(oxigenio)
-        pressao = float(input("Pressão(kPa): "))
-        listaPressao.append(pressao)
-        radiacao = float(input("Radição(mSv): "))
-        listaRadiacao.append(radiacao)
-        luz = input("Luzes detectadas(s/n)? ").lower()
-        listaLuz.append(luz)
-        return temperatura, umidade, oxigenio, pressao, luz, radiacao
-    except(ValueError):
-        print("Valor Inválido!")
 
-def relatorioGeral():
-    print()
-    if len(listaTemperatura) == 0:
-        print("Nenhum dado cadastrado. Por favor cadastre os dados da cápsula!")
-        return
-    print()
-    print(" ===== REGISTRO DE DADOS DA CÁPSULA =====")
-    for i in range(len(listaTemperatura)):
-        print(f"\nLeitura {i+1}")
-        print(f"Temperatura: {listaTemperatura} °C")
-        print(f"Umidade: {listaUmidade}%")
-        print(f"Oxigênio: {listaOxigenio}%")
-        print(f"Pressão: {listaPressao} kPa")
-        print(f"Radiação: {listaRadiacao} mSv")
-        print(f"Luz: {listaLuz}")
+    try:
+        print("\n===== REGISTRO DOS SENSORES =====\n")
+
+        temperatura = float(input("Temperatura (°C): "))
+        umidade = int(input("Umidade (%): "))
+        oxigenio = float(input("Oxigênio (%): "))
+        pressao = float(input("Pressão (kPa): "))
+        radiacao = float(input("Radiação (mSv): "))
+        luz = input("Luz detectada (s/n): ").lower()
+
+        listaTemperatura.append(temperatura)
+        listaUmidade.append(umidade)
+        listaOxigenio.append(oxigenio)
+        listaPressao.append(pressao)
+        listaRadiacao.append(radiacao)
+        listaLuz.append(luz)
+
+        print("\nLeitura registrada com sucesso!")
+
+    except ValueError:
+        print("\nErro: Digite valores válidos.")
+
+
+def analisar_status(temperatura, umidade, oxigenio,
+                    pressao, radiacao, luz):
+
+    if radiacao >= 90:
+        return "critico"
+
+    elif (18 <= temperatura <= 22 and 30 <= umidade <= 50 and oxigenio <= 2 and 95 <= pressao <= 105 and radiacao < 70 and luz == "n"):
+
+        return "ideal"
+
+    else:
+        return "alerta"
+
 
 def statusCapsula():
-    if len(listaTemperatura) == 0:
-        print("Nenhuma Dado cadastrada. Por favor cadastre os dados da cápsula!")
-    else:
-        temperatura = listaTemperatura[-1]
-        umidade = listaUmidade[-1]
-        oxigenio = listaOxigenio[-1]
-        pressao = listaPressao[-1]
-        luz = listaLuz[-1]
-        radiacao = listaRadiacao[-1]
 
-        if temperatura < 18 or umidade < 30 or oxigenio > 2 or pressao < 95 or radiacao >= 70 and radiacao < 90 or luz == 's':
-            print("====== STATUS DA CÁPSULA NORA ======")
-            print(f"Temperatura: {temperatura} °C")
-            print(f"Umidade: {umidade}%")
-            print(f"Oxigênio: {oxigenio}%")
-            print(f"Pressão: {pressao} kPa")
-            print(f"Radiação: {radiacao} mSv")
-            print(f"Luz: {luz}")
-            print()
-            condicao = "alerta"
-            print("STATUS GERAL: ALERTA")
-        elif temperatura >= 18 and temperatura < 22 and umidade >= 30 and umidade < 50 and oxigenio <= 2 and pressao >= 95 and pressao < 105 and radiacao < 70 and luz == 'n':
-            print("====== STATUS DA CÁPSULA NORA ======")
-            print(f"Temperatura: {temperatura} °C")
-            print(f"Umidade: {umidade}%")
-            print(f"Oxigênio: {oxigenio}%")
-            print(f"Pressão: {pressao} kPa")
-            print(f"Radiação: {radiacao} mSv")
-            print(f"Luz: {luz}")
-            print()
-            condicao = "ideal"
-            print("STATUS GERAL: CONDIÇÕES IDEAIS DE ARMAZENAMENTO")
-        else:
-            print("====== STATUS DA CÁPSULA NORA ======")
-            print(f"Temperatura: {temperatura} °C")
-            print(f"Umidade: {umidade}%")
-            print(f"Oxigênio: {oxigenio}%")
-            print(f"Pressão: {pressao} kPa")
-            print(f"Radiação: {radiacao} mSv")
-            print(f"Luz: {luz}")
-            print()
-            condicao = "intervenção"
-            print("STATUS GERAL: INTERVENÇÃO NECESSÁRIA")
-
-        return temperatura, umidade, oxigenio, pressao, luz, radiacao, condicao
-    
-def medidasProtecao():
-    print()
     if len(listaTemperatura) == 0:
-        print("Nenhum dado cadastrado. Por favor cadastre os dados da cápsula!")
+        print("\nNenhum dado cadastrado.")
         return
 
     temperatura = listaTemperatura[-1]
     umidade = listaUmidade[-1]
     oxigenio = listaOxigenio[-1]
     pressao = listaPressao[-1]
-    luz = listaLuz[-1]
     radiacao = listaRadiacao[-1]
+    luz = listaLuz[-1]
+
+    status = analisar_status(
+        temperatura,
+        umidade,
+        oxigenio,
+        pressao,
+        radiacao,
+        luz
+    )
+
+    print("\n===== STATUS DA CÁPSULA =====\n")
+
+    print(f"Temperatura: {temperatura} °C")
+    print(f"Umidade: {umidade}%")
+    print(f"Oxigênio: {oxigenio}%")
+    print(f"Pressão: {pressao} kPa")
+    print(f"Radiação: {radiacao} mSv")
+    print(f"Luz: {luz}")
+
     print()
-    print("===== MEDIDAS DE PROTEÇÃO DA CÁPSULA =====")
-    print()
 
-    if temperatura > 22:
-        print("Temperatura acima do limite ideal detectada.")
-        print()
-        print("→ Sistema Peltier acionado.")
-        print("→ Modo resfriamento ativado.")
-        print("→ Temperatura interna sendo reduzida.")
-        print()
+    if status == "ideal":
+        print("STATUS GERAL: CONDIÇÕES IDEAIS")
 
-    if temperatura < 18:
-        print("Temperatura abaixo do limite ideal detectada.")
-        print()
-        print("→ Sistema Peltier acionado.")
-        print("→ Modo aquecimento ativado.")
-        print("→ Temperatura interna sendo elevada.")
-        print()
-
-    if umidade > 50:
-        print("Umidade acima do limite ideal detectada.")
-        print()
-        print("→ Sistema Peltier acionado.")
-        print("→ Processo de desumidificação iniciado.")
-        print("→ Excesso de vapor sendo condensado.")
-        print()
-
-    if oxigenio > 2:
-        print("Concentração de oxigênio acima do limite permitido.")
-        print()
-        print("→ Alerta de O₂ elevado emitido.")
-        print("→ Válvula solenoide acionada.")
-        print("→ Reinjeção de nitrogênio iniciada.")
-        print("→ Atmosfera interna sendo corrigida.")
-        print()
-
-    if luz == "s":
-        print("Entrada de luz detectada no interior da cápsula.")
-        print()
-        print("→ Buzzer de alerta acionado.")
-        print("→ Possível falha na vedação identificada.")
-        print("→ Recomenda-se inspeção da cápsula.")
-        print()
-
-    if pressao < 95:
-        print("Queda de pressão detectada.")
-        print()
-        print("→ Alerta de possível vazamento emitido.")
-        print("→ Integridade da vedação deve ser verificada.")
-        print()
-
-    if radiacao >= 70 and radiacao < 90:
-        print("Nível de radiação acima do recomendado.")
-        print()
-        print("→ LED amarelo acionado.")
-        print("→ Monitoramento intensificado.")
-        print()
-
-    if radiacao >= 90:
-        print("Nível crítico de radiação detectado.")
-        print()
-        print("→ LED vermelho acionado.")
-        print("→ Atenção imediata necessária.")
-        print()
-
-    if (18 <= temperatura <= 22 and 30 <= umidade <= 50 and oxigenio <= 2 and 95 <= pressao <= 105 and radiacao < 70 and luz == "n"):
-
-        print("Todos os sensores estão operando dentro dos limites ideais.")
-        print()
-        print("→ LED verde acionado.")
-        print("→ Nenhuma ação corretiva necessária.")
-        print("→ Sistema operando normalmente.")
-        print()
-        print("STATUS: ESTÁVEL")
+    elif status == "alerta":
+        print("STATUS GERAL: ALERTA")
 
     else:
-        print("AÇÃO EXECUTADA COM SUCESSO.")
+        print("STATUS GERAL: CRÍTICO")
+
+
+def medidasProtecao():
+
+    if len(listaTemperatura) == 0:
+        print("\nNenhum dado cadastrado.")
+        return
+
+    temperatura = listaTemperatura[-1]
+    umidade = listaUmidade[-1]
+    oxigenio = listaOxigenio[-1]
+    pressao = listaPressao[-1]
+    radiacao = listaRadiacao[-1]
+    luz = listaLuz[-1]
+
+    print("\n===== MEDIDAS DE PROTEÇÃO =====\n")
+
+    houve_acao = False
+
+    if temperatura > 22:
+        houve_acao = True
+        print("→ Sistema de resfriamento ativado.")
+
+    if temperatura < 18:
+        houve_acao = True
+        print("→ Sistema de aquecimento ativado.")
+
+    if umidade > 50:
+        houve_acao = True
+        print("→ Processo de desumidificação iniciado.")
+
+    if oxigenio > 2:
+        houve_acao = True
+        print("→ Reinjeção de nitrogênio iniciada.")
+
+    if pressao < 95:
+        houve_acao = True
+        print("→ Verificação de possível vazamento.")
+
+    if luz == "s":
+        houve_acao = True
+        print("→ Alerta de entrada de luz.")
+
+    if 70 <= radiacao < 90:
+        houve_acao = True
+        print("→ LED amarelo acionado.")
+
+    if radiacao >= 90:
+        houve_acao = True
+        print("→ LED vermelho acionado.")
+        print("→ Atenção imediata necessária.")
+
+    if not houve_acao:
+        print("→ LED verde acionado.")
+        print("→ Sistema operando normalmente.")
+        print("→ Nenhuma ação necessária.")
+
+
+def relatorioGeral():
+
+    if len(listaTemperatura) == 0:
+        print("\nNenhum dado cadastrado.")
+        return
+
+    print("\n===== RELATÓRIO GERAL =====")
+
+    for i in range(len(listaTemperatura)):
+
+        print(f"\nLeitura {i+1}")
+
+        print(f"Temperatura: {listaTemperatura} °C")
+        print(f"Umidade: {listaUmidade} %")
+        print(f"Oxigênio: {listaOxigenio} %")
+        print(f"Pressão: {listaPressao} kPa")
+        print(f"Radiação: {listaRadiacao} mSv")
+        print(f"Luz: {listaLuz}")
+
 
 def simulacao():
-    print()
+
     if len(listaTemperatura) == 0:
-        print("Nenhum dado cadastrado. Por favor cadastre os dados da cápsula!")
+        print("\nNenhum dado cadastrado.")
         return
 
     diasIdeal = 0
     diasAlerta = 0
     diasCritico = 0
-    print()
-    print("===== SIMULAÇÃO DE MISSÃO ESPACIAL =====")
-    print()
+
+    print("\n===== SIMULAÇÃO DA MISSÃO =====\n")
 
     for i in range(len(listaTemperatura)):
 
-        temperatura = listaTemperatura[i]
-        umidade = listaUmidade[i]
-        oxigenio = listaOxigenio[i]
-        pressao = listaPressao[i]
-        radiacao = listaRadiacao[i]
-        luz = listaLuz[i]
+        status = analisar_status(
+            listaTemperatura[i],
+            listaUmidade[i],
+            listaOxigenio[i],
+            listaPressao[i],
+            listaRadiacao[i],
+            listaLuz[i]
+        )
 
-        if radiacao >= 90:
-            print(f"Dia {i+1} → CRÍTICO")
-            diasCritico += 1
-
-        elif (18 <= temperatura <= 22 and
-              30 <= umidade <= 50 and
-              oxigenio <= 2 and
-              95 <= pressao <= 105 and
-              radiacao < 70 and
-              luz == "n"):
-
-            print(f"Dia {i+1} → IDEAL")
+        if status == "ideal":
             diasIdeal += 1
+            print(f"Dia {i+1} → IDEAL")
+
+        elif status == "alerta":
+            diasAlerta += 1
+            print(f"Dia {i+1} → ALERTA")
 
         else:
-            print(f"Dia {i+1} → ALERTA")
-            diasAlerta += 1
+            diasCritico += 1
+            print(f"Dia {i+1} → CRÍTICO")
 
-    print()
-    print("===== RESULTADO DA MISSÃO =====")
+    print("\n===== RESULTADO DA MISSÃO =====")
+
     print(f"Dias simulados: {len(listaTemperatura)}")
     print(f"Dias ideais: {diasIdeal}")
     print(f"Dias em alerta: {diasAlerta}")
     print(f"Dias críticos: {diasCritico}")
+
     print()
 
     if diasCritico > 0:
         print("STATUS DA MISSÃO: INTERVENÇÃO NECESSÁRIA")
+
     elif diasAlerta > 0:
         print("STATUS DA MISSÃO: ATENÇÃO")
+
     else:
         print("STATUS DA MISSÃO: MISSÃO CONCLUÍDA COM SUCESSO")
 
+
 while True:
+
     opcao = menu()
+
     match opcao:
+        # Função 1: A primeira Funcionalidade diz a respeito do principal objetivo do projeto NORA.
         case 1:
             sobre()
+        # Função 2: A segunda Funcionalidade faz um registro manual da temperatura, umidade, oxigênio, pressão, radiação e luz 
+        # (porém essa funcionalidade será feita através de sensores na parte física do projeto). Elementos importantes para a 
+        # preservação dos alimentos da cápsula. 
         case 2:
             registrar_leituras()
+        # Função 3: A terceira Funcionalidade dita os status crítico, alerta e ideal para as condições determinadas no case 2. Para caso o alimento
+        # não esteja sendo conservado corretamento devido a falha na temperatura, umidade, oxigênio, pressão, radiação ou luz ou também para o caso
+        # de tudo estar ocorrendo conforme o esperado.
         case 3:
             statusCapsula()
+        # Função 4: A quarta Funcionalidade é uma medida protetiva que a cápsula toma em determinado status que constar no case 3.
         case 4:
             medidasProtecao()
+        # Função 5: A quinta Funcionalidade é o relatório geral de todos as leituras e todos os dados coletados pela cápsula.
         case 5:
             relatorioGeral()
+        # Função Extra: Uma breve simulação de uma viagem espacial e como a NORA agiria em relação a avisos e notificações
+        # além das funcionalidades acima.
         case 6:
             simulacao()
+
         case 0:
+            print("\nEncerrando sistema...")
             break
+
         case _:
-            print("Valor Inválido!")
+            print("\nOpção inválida!")
 
+    voltar = input("\nDeseja voltar ao menu principal (s/n)? ").lower()
 
-    print()
-    menuPrincipal = input("Deseja voltar ao menu principal(s/n)? ").lower()
-    if menuPrincipal != "s":
-        print()
-        print("Encerrando Sistema...")
+    if voltar != "s":
+        print("\nEncerrando sistema...")
         break
